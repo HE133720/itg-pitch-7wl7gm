@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InsideTheGame – Crowdfunding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobre, net, confiant — une marque sport-tech prête à lancer.
+   IDEA: l'écran d'un match en direct vu dans un casque VR : un plan du stade en traits fins, un compteur, des données claires.
+   PICTURE: un panorama du stade la nuit en dessin au trait, qui défile lentement comme une vue 360°.
+   COLOUR and TYPE: couleurs du logo — dégradé prune #50145c vers bleu #3533c4 sur fond nuit ; Poppins comme le logo.
+   LAYOUT: thème sombre fixe, titre centré, panorama large en carte arrondie, puis bandes compactes. */
+:root{color-scheme:dark;
+--bg:#0c0a18;--alt:#131026;--card:#1a1633;--ink:#f3f1fb;--muted:#a9a3c4;--line:#2a2548;
+--p1:#50145c;--p2:#3533c4;--grad:linear-gradient(90deg,#50145c,#3533c4);--hi:#7b7cff;--soft:#241f45}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:700;line-height:1.1;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:14px}
+h3{font-size:16px;font-weight:600;margin-bottom:4px}
+p{margin:0 0 10px}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(32px,4vw,56px) 0}
+.alt{background:var(--alt)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:12px;background:var(--grad);color:#fff;font:600 16px Poppins,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.15)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+/* top bar + logo */
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.logo svg{width:38px;height:26px;flex:none}
+.logo b{display:block;font-size:19px;font-weight:700;line-height:1}
+.logo small{display:block;font-size:9px;font-weight:500;letter-spacing:.32em;color:var(--muted);margin-top:4px}
+.pill{font-size:13px;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+/* hero */
+.hero{text-align:center;padding:clamp(12px,3vw,32px) 0 0}
+.hero h1{font-size:clamp(34px,5.4vw,60px);max-width:17ch;margin:0 auto}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#b45cc8,#7b7cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{color:var(--muted);font-size:clamp(15px,1.5vw,17px);max-width:58ch;margin:16px auto 0}
+.pano{margin-top:clamp(24px,3.5vw,40px);height:clamp(160px,22vw,250px);position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line)}
+.pano svg{position:absolute;top:0;left:0;height:100%;width:auto;animation:pan 70s linear infinite}
+@keyframes pan{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.pano svg{animation:none}}
+.live{position:absolute;left:16px;top:16px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);backdrop-filter:blur(6px);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px}
+.live i{width:8px;height:8px;border-radius:50%;background:#ff4d6d}
+/* score strip */
+.strip{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr)) auto;gap:24px;align-items:center;margin-top:18px;padding:20px 24px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-align:left}
+.strip .big{font-size:28px;font-weight:700;line-height:1;white-space:nowrap}
+.strip .big small{font-size:15px;font-weight:500;color:var(--muted)}
+.bar{height:6px;border-radius:99px;background:var(--soft);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:2%;background:var(--grad)}
+.strip b{display:block;font-size:22px;font-weight:700;line-height:1.2}
+.strip small{color:var(--muted);font-size:13px}
+/* story */
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.story>p{color:var(--muted)}
+.story b{color:var(--ink)}
+.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.q div{padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.q h3{color:var(--hi)}
+.q p{margin:0;font-size:14px;line-height:1.55;color:var(--muted)}
+.video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;border:1px solid var(--line);object-fit:contain}
+.video .play{width:66px;height:66px;border-radius:50%;background:#fff;display:grid;place-items:center;margin:0 auto 12px}
+.video b{font-weight:600}
+.video small{display:block;color:#d9d4f5;font-size:13px}
+.prices{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px}
+.prices h3{padding:10px 0 4px;color:var(--muted);font-weight:500;font-size:13px}
+.prices li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.prices ul{list-style:none;margin:0;padding:0}
+.prices b{white-space:nowrap;font-weight:600}
+.prices .sub{font-weight:600}
+.prices .sub b{color:var(--hi)}
+/* paliers */
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.steps .amt{font-size:22px;font-weight:700;line-height:1.1;white-space:nowrap}
+.steps .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--muted);margin-top:4px}
+.steps li:first-child .tag{color:var(--hi)}
+.steps p{margin:0;font-size:14px;color:var(--muted)}
+.steps b{display:block;font-weight:600}
+.funds{display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px;align-items:center}
+.donut{width:100%;max-width:160px;aspect-ratio:1}
+.legend{list-style:none;margin:0;padding:0}
+.legend li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:6px 0;font-size:14px;border-bottom:1px solid var(--line)}
+.legend li:last-child{border:0}
+.legend i{width:10px;height:10px;border-radius:3px;display:block}
+.legend b{white-space:nowrap;font-weight:600}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+/* contreparties */
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rw{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;position:relative}
+.rw.top{border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box}
+.rw .head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rw .price{font-size:26px;font-weight:700;white-space:nowrap;background:linear-gradient(90deg,#b45cc8,#7b7cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rw .lim{font-size:12px;color:var(--muted);white-space:nowrap}
+.rw h3{margin:2px 0 6px}
+.rw ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5;color:var(--muted)}
+.rw .flag{position:absolute;top:-10px;right:14px;background:var(--grad);color:#fff;font-size:11px;font-weight:600;padding:2px 10px;border-radius:99px}
+@media(max-width:900px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+/* footer */
+footer{border-top:1px solid var(--line);padding:clamp(24px,3vw,36px) 0}
+.foot{display:block}
+footer h2{font-size:20px;margin-bottom:14px}
+.team{display:flex;gap:14px 22px;flex-wrap:wrap}
+.team div{display:flex;gap:10px;align-items:center}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700;color:#fff;background:var(--grad);flex:none}
+.team b{font-size:15px;font-weight:500}
+.soc{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.soc a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-size:14px;font-weight:500}
+.soc a:hover{border-color:var(--hi);color:var(--hi)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#0c0a18;padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;z-index:9}
+.toast.on{opacity:1}
+@media(max-width:900px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.strip>.goal,.strip>.btn{grid-column:1/-1}}
+@media(max-width:860px){.two,.foot{grid-template-columns:minmax(0,1fr)}.soc{justify-content:flex-start}}
+@media(max-width:520px){.q{grid-template-columns:minmax(0,1fr)}.funds{grid-template-columns:minmax(0,1fr);justify-items:center}.funds .legend{width:100%}.steps li{grid-template-columns:92px minmax(0,1fr)}.strip{padding:16px}.pill{display:none}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="top">
+    <a class="logo" href="#" aria-label="InsideTheGame">
+      <svg viewBox="0 0 38 26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round">
+        <path d="M9 5 V2.5 H29 V5"/>
+        <rect x="2" y="5" width="34" height="18" rx="4"/>
+        <path d="M8 11 H16 L15 17 H9 Z M22 11 H30 L29 17 H23 Z" fill="#fff" stroke="none"/>
+      </svg>
+      <span><b>InsideTheGame</b><small>VIRTUAL REALITY</small></span>
+    </a>
+    <span class="pill">Projet EPHEC · Belgique</span>
+  </div>
+  <div class="hero">
+    <h1>Ne regardez plus le match. <em>Vivez-le de l'intérieur.</em></h1>
+    <p class="lede">Le premier service belge de matchs de foot en direct filmés en 360°, à vivre en réalité virtuelle. Aidez-nous à lancer une saison pilote avec un club de Division 1.</p>
+    <div class="pano" aria-hidden="true">
+      <svg viewBox="0 0 2400 250" preserveAspectRatio="xMinYMid slice">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a0c33"/><stop offset=".5" stop-color="#1a1452"/><stop offset="1" stop-color="#2a0c33"/></linearGradient>
+          <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241a6b"/><stop offset="1" stop-color="#0c0a18"/></linearGradient>
+          <g id="half">
+            <rect width="1200" height="250" fill="url(#sky)"/>
+            <g><path d="M200 18 V90" stroke="#5a5480" stroke-width="3"/><rect x="182" y="10" width="36" height="12" rx="3" fill="#fff"/><circle cx="200" cy="16" r="60" fill="url(#glow)"/></g>
+            <g><path d="M820 18 V90" stroke="#5a5480" stroke-width="3"/><rect x="802" y="10" width="36" height="12" rx="3" fill="#fff"/><circle cx="820" cy="16" r="60" fill="url(#glow)"/></g>
+            <path d="M0 120 Q600 80 1200 120" fill="none" stroke="#3a2a6e" stroke-width="22"/>
+            <path d="M0 140 Q600 106 1200 140" fill="none" stroke="#2a2058" stroke-width="18"/>
+            <g fill="#ffffff" opacity=".3"><circle cx="60" cy="116" r="2"/><circle cx="140" cy="111" r="2"/><circle cx="230" cy="106" r="2"/><circle cx="330" cy="102" r="2"/><circle cx="430" cy="99" r="2"/><circle cx="530" cy="97" r="2"/><circle cx="640" cy="97" r="2"/><circle cx="740" cy="98" r="2"/><circle cx="850" cy="101" r="2"/><circle cx="950" cy="105" r="2"/><circle cx="1050" cy="110" r="2"/><circle cx="1140" cy="115" r="2"/></g>
+            <rect x="0" y="152" width="1200" height="98" fill="url(#floor)"/>
+            <g fill="none" stroke="#ffffff" stroke-width="1.6" opacity=".7">
+              <path d="M0 168 H1200"/><path d="M600 168 V250"/><ellipse cx="600" cy="212" rx="110" ry="26"/>
+              <path d="M0 186 H110 V250"/><path d="M1200 186 H1090 V250"/>
+            </g>
+            <g stroke="#fff" stroke-width="2.5" fill="none" opacity=".9"><path d="M14 186 V160 H64 V186"/><path d="M1136 186 V160 H1186 V186"/></g>
+            <g fill="#b45cc8"><circle cx="420" cy="196" r="5"/><circle cx="760" cy="210" r="5"/><circle cx="300" cy="222" r="5"/></g>
+            <g fill="#ffffff"><circle cx="520" cy="190" r="5"/><circle cx="890" cy="196" r="5"/><circle cx="660" cy="232" r="3"/></g>
+          </g>
+        </defs>
+        <use href="#half"/><use href="#half" x="1200"/>
+      </svg>
+      <span class="live"><i></i>Vue 360° en direct</span>
+    </div>
+    <div class="strip" aria-label="État de la collecte">
+      <div class="goal"><div class="big">0 € <small>sur 3 000 €</small></div><div class="bar"><i></i></div></div>
+      <div><b>0</b><small>contributeurs</small></div>
+      <div><b>21</b><small>jours restants</small></div>
+      <div><b>0 %</b><small>de l'objectif</small></div>
+      <button class="btn" type="button" id="cta">Je soutiens le projet</button>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap two">
+    <div class="story">
+      <h2>Le stade, depuis votre canapé</h2>
+      <p>Samedi, 20h45. Le stade chante, mais vous êtes à 150 km. À la télé, vous voyez le match par l'œil d'un réalisateur. Avec <b>InsideTheGame</b>, vous enfilez un casque VR et vous y êtes : vous tournez la tête vers le kop, vous regardez où vous voulez.</p>
+      <div class="q">
+        <div><h3>Quoi ?</h3><p>Les matchs à domicile d'un club belge filmés par des caméras 360°, en direct sur notre plateforme.</p></div>
+        <div><h3>Pourquoi ?</h3><p>Rapprocher de leur club les supporters qui ne peuvent pas aller au stade.</p></div>
+        <div><h3>Qui ?</h3><p>Cinq étudiants en e-business à l'EPHEC Louvain-la-Neuve, fans de foot et de technologie.</p></div>
+        <div><h3>Quand ?</h3><p>Choix du club et tests en 2027, puis une saison pilote complète avec un club de D1.</p></div>
+      </div>
+    </div>
+    <div>
+      <video class="video" controls playsinline preload="metadata" poster="poster.jpg" aria-label="Vidéo de présentation d'InsideTheGame">
+        <source src="video.mp4" type="video/mp4">
+      </video>
+      <div class="prices">
+        <h3>Nos tarifs au lancement</h3>
+        <ul>
+          <li class="sub"><span>Abonnement saison</span><b>149,99 €</b></li>
+          <li><span>Match classique</span><b>12,99 €</b></li>
+          <li><span>Match important</span><b>15,99 €</b></li>
+          <li><span>Gros match (Champions League, Croky Cup)</span><b>19,99 €</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="paliers">
+  <div class="wrap two">
+    <div>
+      <h2>Nos paliers</h2>
+      <ul class="steps">
+        <li><div><div class="amt">3 000 €</div><span class="tag">Objectif</span></div><div><b>Le pilote est lancé</b><p>Une première caméra 360° et la plateforme de diffusion en direct pour les tests.</p></div></li>
+        <li><div><div class="amt">4 000 €</div><span class="tag">Palier 2</span></div><div><b>Une lecture mobile plus fluide</b><p>Le direct en 360° optimisé pour smartphone, sans coupure ni décalage.</p></div></li>
+        <li><div><div class="amt">5 500 €</div><span class="tag">Palier 3</span></div><div><b>Une expérience plus complète</b><p>Plus de fonctionnalités autour du match pour vivre la rencontre de A à Z.</p></div></li>
+        <li><div><div class="amt">6 500 €</div><span class="tag">Palier 4</span></div><div><b>Des images encore plus immersives</b><p>Des caméras de meilleure qualité et des plans plus immersifs.</p></div></li>
+        <li><div><div class="amt">8 000 €</div><span class="tag">Palier 5</span></div><div><b>Une vraie expérience sur le terrain</b><p>Une caméra au plus près de la pelouse, comme si vous étiez au bord du terrain.</p></div></li>
+      </ul>
+      <p class="note">Aucun club n'est encore engagé : nous vérifierons les droits de diffusion avant toute commercialisation. Si l'objectif n'est pas atteint, chacun est remboursé.</p>
+    </div>
+    <div>
+      <h2>Où va votre argent</h2>
+      <div class="funds">
+        <svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Répartition du budget du premier palier" id="donut"></svg>
+        <ul class="legend" id="legend"></ul>
+      </div>
+      <p class="note">Budget prévisionnel pour l'objectif de 3 000 €, à confirmer par des devis.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contreparties">
+  <div class="wrap">
+    <h2>Les contreparties</h2>
+    <div class="rgrid" id="rewards"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <h2>L'équipe</h2>
+      <div class="team" id="team"></div>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const funds=[
+  {l:"Captation 360°",p:45,c:"#3533c4"},
+  {l:"Plateforme et streaming",p:25,c:"#7b7cff"},
+  {l:"Communication",p:10,c:"#b45cc8"},
+  {l:"Frais plateforme, TVA, contreparties",p:20,c:"#6a1f78"}
+];
+const goal=3000;
+const fmt=n=>n.toLocaleString("fr-BE")+" €";
+let off=25,arcs=`<circle cx="21" cy="21" r="15.915" fill="none" stroke="#241f45" stroke-width="6"/>`;
+for(const f of funds){arcs+=`<circle cx="21" cy="21" r="15.915" fill="none" stroke="${f.c}" stroke-width="6" stroke-dasharray="${f.p} ${100-f.p}" stroke-dashoffset="${off}"/>`;off-=f.p;}
+document.getElementById("donut").innerHTML=`${arcs}<text x="21" y="22.8" text-anchor="middle" font-size="5.4" font-weight="700" fill="#f3f1fb" font-family="Poppins">3 000 €</text>`;
+document.getElementById("legend").innerHTML=funds.map(f=>`<li><i style="background:${f.c}"></i><span>${f.l} · ${f.p} %</span><b>${fmt(goal*f.p/100)}</b></li>`).join("");
+
+const rewards=[
+ {p:5,t:"Merci, supporter !",items:["Un merci sur nos réseaux","Votre nom sur le mur des pionniers du site"]},
+ {p:15,t:"Premier match",items:["1 match classique en 360°","+ votre nom sur le mur des pionniers"]},
+ {p:25,t:"Soirée de gala",items:["1 gros match au choix (Champions League ou Croky Cup)","Badge numérique « Pionnier »"]},
+ {p:49,t:"Pack 4 matchs",items:["4 matchs en 360° au choix","Badge « Pionnier »"]},
+ {p:99,t:"Demi-saison",items:["8 matchs en 360° au choix","Badge « Pionnier »","Votre nom sur le mur des pionniers"]},
+ {p:150,t:"Abonné fondateur",star:true,items:["L'abonnement à toute la saison","Badge « Pionnier »","Votre nom au générique de nos directs"]},
+ {p:250,t:"Abonnement duo",items:["2 abonnements saison : pour vous et un proche","Vos 2 noms au générique"],lim:"50 max"},
+ {p:500,t:"Supporter légende",items:["Abonnement gratuit pendant 2 saisons","Visite du tournage un jour de match (si le club l'accepte)","Photo souvenir avec l'équipe"],lim:"10 max"},
+ {p:1000,t:"Partenaire officiel",items:["Pour les entreprises : votre logo sur la plateforme pendant une saison","2 saisons d'abonnement + 5 abonnements à offrir","Une démo VR dans vos locaux"],lim:"3 max"}
+];
+document.getElementById("rewards").innerHTML=rewards.map(r=>`
+ <article class="rw${r.star?' top':''}">${r.star?'<span class="flag">Notre coup de cœur</span>':''}
+  <div class="head"><span class="price">${r.p.toLocaleString("fr-BE")} €</span>${r.lim?`<span class="lim">${r.lim}</span>`:""}</div>
+  <h3>${r.t}</h3>
+  <ul>${r.items.map(x=>`<li>${x}</li>`).join("")}</ul>
+ </article>`).join("");
+
+const team=["Lucas Demortier","Alban Basha","Youssef Bachiri","Valentin Bauwens","Amel Laghmaoui"];
+document.getElementById("team").innerHTML=team.map(n=>{const [a,...b]=n.split(" ");return `<div><span class="av">${a[0]}${b.join(" ")[0]}</span><b>${n}</b></div>`}).join("");
+
+const toast=document.getElementById("toast");let tt;
+const say=m=>{toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),3200);};
+document.getElementById("cta").addEventListener("click",()=>document.getElementById("contreparties").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+}
+</script>
+</body>
+</html>
